@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- 16-Section Industrial Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>BEright Automation</h1>
+      <p>Industrial AI Quality Control</p>
+    </div>
+    <div class="nav-item active" data-sec="sec-1">1. Main Factory Dashboard</div>
+    <div class="nav-item" data-sec="sec-2">2. Central Manager Agent</div>
+    <div class="nav-item" data-sec="sec-3">3. Department Overview</div>
+    <div class="nav-item" data-sec="sec-4">4. Document Upload Center</div>
+    <div class="nav-item" data-sec="sec-5">5. Inspection Queue</div>
+    <div class="nav-item" data-sec="sec-6">6. Product Identification</div>
+    <div class="nav-item" data-sec="sec-7">7. Barcode & Serial Check</div>
+    <div class="nav-item" data-sec="sec-8">8. Error Reports</div>
+    <div class="nav-item" data-sec="sec-9">9. Human Review & Approval</div>
+    <div class="nav-item" data-sec="sec-10">10. Production History</div>
+    <div class="nav-item" data-sec="sec-11">11. Department Performance</div>
+    <div class="nav-item" data-sec="sec-12">12. Repeated Error Analysis</div>
+    <div class="nav-item" data-sec="sec-13">13. Knowledge Base</div>
+    <div class="nav-item" data-sec="sec-14">14. Agent Monitoring</div>
+    <div class="nav-item" data-sec="sec-15">15. API & Token Usage</div>
+    <div class="nav-item" data-sec="sec-16">16. Security & Audit Logs</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2>BEright Automation — Multi-Agent Quality Control System</h2>
+        <span style="font-size:0.78rem; color:var(--text-muted);">Real-time Central Manager Robot & 9 Department Quality Inspection Agents</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button onclick="loadDashboardState()">↻ Refresh Data</button>
+        <div class="pill-green">● System Operational</div>
+      </div>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="label">Total Inspections</div><div class="val" id="kpi-total">0</div></div>
+      <div class="kpi-card"><div class="label">Verified & Approved</div><div class="val" style="color:#6ee7b7;" id="kpi-verified">0</div></div>
+      <div class="kpi-card"><div class="label">Errors / Mismatches</div><div class="val" style="color:#fca5a5;" id="kpi-errors">0</div></div>
+      <div class="kpi-card"><div class="label">Awaiting Supervisor</div><div class="val" style="color:#fcd34d;" id="kpi-human">0</div></div>
+      <div class="kpi-card"><div class="label">Daily Tokens Used</div><div class="val" style="color:#c084fc;" id="kpi-tokens">0</div></div>
+    </div>
+
+    <!-- SECTION 1: MAIN FACTORY DASHBOARD (ANIMATED ROBOT ARENA WITH RUNNING INDICATOR) -->
+    <section id="sec-1" class="section-panel active">
+      <div class="card" style="padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <span style="color:var(--pink-light); font-weight:700; font-size:0.84rem;">Live Indicator & Robot Dispatch:</span>
+        <button class="btn-primary" onclick="switchSection('sec-4')">+ Upload Factory Document / Photo</button>
+        <select id="demo-agent-select" style="width:auto; min-width:220px;">
+          <option value="0">Agent 1: Metal Painting</option>
+          <option value="1">Agent 2: Nitowanie</option>
+          <option value="2">Agent 3: Wooden Painting & Packing</option>
+          <option value="3">Agent 4: Karuzela</option>
+          <option value="4">Agent 5: Park</option>
+          <option value="5">Agent 6: M5</option>
+          <option value="6">Agent 7: Lina</option>
+          <option value="7">Agent 8: Zabudowa</option>
+          <option value="8">Agent 9: Preparation Department</option>
+        </select>
+        <button onclick="startDemoIndicator()">▶ Test Running Indicator</button>
+        <button onclick="stopAllIndicators()">■ Stop Indicator</button>
+      </div>
+
+      <div class="arena-wrapper" id="arena">
+        <div class="arena-grid"></div>
+        <svg id="connection-svg"></svg>
+        <div id="flying-paper">📄 SOP + Inspection Packet</div>
+
+        <!-- Central Manager Robot -->
+        <div class="robot-station manager" id="manager-node">
+          <div class="robot-avatar">
+            <svg viewBox="0 0 120 120" width="100%" height="100%">
+              <defs>
+                <linearGradient id="mgrGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f472b6"/>
+                  <stop offset="100%" stop-color="#9333ea"/>
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="54" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <rect x="42" y="14" width="36" height="26" rx="10" fill="#1e1b4b" stroke="url(#mgrGrad)" stroke-width="3"/>
+              <circle cx="53" cy="27" r="4" fill="#22d3ee"/>
+              <circle cx="67" cy="27" r="4" fill="#22d3ee"/>
+              <line x1="60" y1="6" x2="60" y2="14" stroke="#f472b6" stroke-width="3"/>
+              <circle cx="60" cy="5" r="3.5" fill="#22d3ee"/>
+              <rect x="36" y="43" width="48" height="34" rx="10" fill="url(#mgrGrad)"/>
+              <path d="M36 52 Q22 65 38 76" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round"/>
+              <path d="M84 52 Q98 65 82 76" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round"/>
+              <rect x="20" y="84" width="80" height="8" rx="4" fill="#4c1d95"/>
+              <rect x="42" y="64" width="36" height="20" rx="3" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="station-label">
+            <div class="station-title">Central Factory Manager</div>
+            <div class="station-sub">Chief AI Supervisor</div>
+            <div class="station-status" id="mgr-status">Coordinating 9 Depts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Live Factory Activity Feed</h3>
+        <div id="live-console" style="font-size:0.83rem; line-height:1.6; color:#e2e8f0;">System connected to live SQLite database.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CENTRAL MANAGER AGENT -->
+    <section id="sec-2" class="section-panel">
+      <div class="card">
+        <h3>Central Factory Manager Agent — Governance & Status</h3>
+        <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.6;">
+          The Central Factory Manager Agent coordinates all 9 manufacturing departments, enforces sequential API locking so agents never collide, verifies that only APPROVED Knowledge Base SOPs are used, and routes all findings to authorized human supervisors. It never modifies approved specifications or auto-releases shipments.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DEPARTMENT OVERVIEW -->
+    <section id="sec-3" class="section-panel">
+      <div class="card">
+        <h3>9 Factory Departments & Independent AI Agents</h3>
+        <table>
+          <thead><tr><th>Code</th><th>Department Name</th><th>Robot Agent</th><th>Responsibility</th><th>Total</th><th>Verified</th><th>Errors</th><th>Latest Status</th></tr></thead>
+          <tbody id="dept-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DOCUMENT UPLOAD CENTER -->
+    <section id="sec-4" class="section-panel">
+      <div class="card">
+        <h3>Document & Product Photo Upload Center</h3>
+        <form id="upload-form" onsubmit="handleDocumentUpload(event)">
+          <div class="form-grid">
+            <div>
+              <label>Target Department</label>
+              <select id="upload-dept" name="department_id" required></select>
+            </div>
+            <div>
+              <label>Production Document / Checklist (PDF, DOCX, XLSX, TXT)</label>
+              <input type="file" id="upload-doc" name="document_file" required />
+            </div>
+            <div>
+              <label>Product / Barcode Photograph (Optional JPG/PNG)</label>
+              <input type="file" id="upload-img" name="image_file" accept="image/*" />
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn-primary">Upload & Dispatch to Department Robot Agent</button>
+          </div>
+        </form>
+        <div id="upload-feedback" style="margin-top:12px; font-size:0.84rem;"></div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC TABLE VIEWER (SECTIONS 5, 6, 7, 8, 9, 10, 11, 12, 14) -->
+    <section id="sec-dynamic" class="section-panel">
+      <div class="card">
+        <h3 id="dynamic-title">Inspection Records</h3>
+        <div id="dynamic-content"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 13: KNOWLEDGE BASE MANAGEMENT -->
+    <section id="sec-13" class="section-panel">
+      <div class="card">
+        <h3>Upload Approved Department SOP / Checklist</h3>
+        <form id="kb-form" onsubmit="handleKbUpload(event)">
+          <div class="form-grid">
+            <div>
+              <label>Department</label>
+              <select id="kb-dept" name="department_id" required></select>
+            </div>
+            <div>
+              <label>Document Title</label>
+              <input type="text" name="doc_name" placeholder="e.g., Nitowanie Rivet Spec v1.0" required />
+            </div>
+            <div>
+              <label>Version</label>
+              <input type="text" name="version" value="v1.0" required />
+            </div>
+            <div>
+              <label>Approval Status</label>
+              <select name="approval_status">
+                <option value="APPROVED">APPROVED (Active Rule)</option>
+                <option value="OUTDATED">OUTDATED (Blocked)</option>
+              </select>
+            </div>
+            <div>
+              <label>Authorized Owner</label>
+              <input type="text" name="authorized_owner" value="Chief Quality Engineer" required />
+            </div>
+            <div>
+              <label>SOP File (TXT, PDF, DOCX, XLSX)</label>
+              <input type="file" name="sop_file" required />
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn-primary">Save to Department Knowledge Base</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Registered Department Knowledge Base Documents</h3>
+        <table>
+          <thead><tr><th>ID</th><th>Department</th><th>Document Name</th><th>Type</th><th>Version</th><th>Status</th><th>Owner</th></tr></thead>
+          <tbody id="kb-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 15: API & TOKEN USAGE -->
+    <section id="sec-15" class="section-panel">
+      <div class="card">
+        <h3>Central API & Token Budget Manager</h3>
+        <p id="token-cap-info" style="font-size:0.83rem; color:#cbd5e1; margin-bottom:12px;"></p>
+        <table>
+          <thead><tr><th>Time</th><th>Provider</th><th>Model</th><th>Agent</th><th>Tokens</th><th>Status</th><th>Details</th></tr></thead>
+          <tbody id="token-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 16: SECURITY & AUDIT LOGS -->
+    <section id="sec-16" class="section-panel">
+      <div class="card">
+        <h3>Immutable Security & Audit Trail</h3>
+        <table>
+          <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+          <tbody id="audit-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
